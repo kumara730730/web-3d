@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#030507" />
+    <meta
+      name="description"
+      content="PRESENCE. An interactive photographic portrait in six studies of light, depth and motion."
+    />
+    <title>PRESENCE — Interactive Portrait</title>
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="/src/style.css" />
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <main>
+      <div class="atmosphere" aria-hidden="true"></div>
+      <div id="still" hidden></div>
+      <canvas
+        id="stage"
+        aria-label="Interactive photographic portrait. Move the pointer, drag or use the arrow keys to change the view."
+      ></canvas>
+      <div class="shade"></div>
+      <div class="grain"></div>
+      <div id="intro">
+        <button id="skip">
+          Skip intro <svg viewBox="0 0 20 20"><path d="m4 4 7 6-7 6zm11 0v12" /></svg>
+        </button>
+      </div>
+      <header>
+        <h1><img src="/mark.svg" width="38" height="38" alt="" />PRESENCE</h1>
+        <button
+          class="round"
+          id="info"
+          aria-label="About the experiment"
+          title="About the experiment"
+          aria-haspopup="dialog"
+        >
+          <svg viewBox="0 0 24 24">
+            <path d="M12 10v8" />
+            <circle cx="12" cy="6.2" r="1.15" fill="currentColor" stroke="none" />
+          </svg>
+        </button>
+      </header>
+      <footer>
+        <div id="hint">
+          <svg viewBox="0 0 28 28" aria-hidden="true">
+            <path
+              d="M2 14h6m12 0h6M14 2v6m0 12v6M4.5 11.5 2 14l2.5 2.5m19-5L26 14l-2.5 2.5m-12-12L14 2l2.5 2.5m-5 19L14 26l2.5-2.5"
+            />
+            <circle cx="14" cy="14" r="2" />
+          </svg>
+          <span id="move">Move to explore</span><span id="drag">Drag to explore</span>
+        </div>
+        <nav aria-label="Visual modes" id="modes"></nav>
+        <div class="tools">
+          <button class="round" id="reset" title="Reset view" aria-label="Reset view">
+            <svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 1.7 6M4 5.5V11h5.5" /></svg>
+          </button>
+          <button class="round" id="full" title="Enter fullscreen" aria-label="Enter fullscreen">
+            <svg viewBox="0 0 24 24">
+              <path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5" />
+              <path d="M9 4v5H4m16 0h-5V4M4 15h5v5m6 0v-5h5" />
+            </svg>
+          </button>
+        </div>
+      </footer>
+      <form id="studio" aria-label="Studio lighting" hidden>
+        <label
+          >Direction<input id="angle" type="range" min="-105" max="105" step="1" value="-51"
+        /></label>
+        <label>Intensity<input id="power" type="range" min="0" max="2" step="0.02" value="1" /></label>
+        <label>Colour<input id="color" type="color" value="#fff6e8" /></label>
+      </form>
+      <dialog id="about" aria-labelledby="about-title">
+        <button class="round" id="close" aria-label="Close">
+          <svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6" /></svg>
+        </button>
+        <img src="/mark.svg" width="40" height="40" alt="" />
+        <h2 id="about-title">Presence</h2>
+        <p>
+          One portrait, six studies of light and form. Move across the face and watch how the nose,
+          cheekbones and ears shift against one another.
+        </p>
+        <p>
+          The surface combines estimated depth with facial landmarks from three photographs. The view
+          stays close to the original camera angle to preserve the sitter’s features.
+        </p>
+        <p id="keys">
+          Drag or use the arrow keys to look around. Press 1–6 to change modes and R to reset the view.
+        </p>
+      </dialog>
+      <div id="notice" role="status" hidden></div>
+      <noscript
+        ><img src="/portrait/compact.webp" alt="Photographic portrait" />
+        <p>Enable JavaScript to interact with the portrait.</p></noscript
+      >
+    </main>
+  </body>
+</html>
