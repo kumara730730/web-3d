@@ -41,7 +41,7 @@ function fallback(error: unknown) {
   image.onerror = () => {
     notice.textContent = 'The portrait could not load. Check your connection and reload.'
   }
-  image.src = '/portrait/compact.webp'
+  image.src = `${import.meta.env.BASE_URL}portrait/compact.webp`
   still.append(image)
   still.hidden = false
   notice.textContent = 'Still portrait · Interactive view unavailable'

@@ -2,7 +2,10 @@ import { Texture, LinearFilter, LinearMipmapLinearFilter } from 'three'
 import { unpack } from './mesh'
 
 async function resource(name: string, signal: AbortSignal) {
-  const response = await fetch('/portrait/' + name, { signal })
+  const response = await fetch(
+    `${import.meta.env.BASE_URL}portrait/${name}`,
+    { signal }
+  )
   if (!response.ok) throw Error('Missing asset ' + name)
   return response
 }
